@@ -53,6 +53,13 @@ services:
       - "8090:8090"
     expose:
       - "8090"
+    # The replica set members advertise themselves as host.docker.internal.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # These MongoDB containers run without authentication, so connect without
+    # the credentials from application.properties.
+    environment:
+      SPRING_MONGODB_URI: "mongodb://mongo1:27017/mongodb?replicaSet=rs0"
     depends_on:
       - mongo1
 
